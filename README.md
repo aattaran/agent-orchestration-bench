@@ -83,3 +83,13 @@ Reused the saved Round-1 patches on all 3 Heavy tasks (`H1–H3`) through a full
 - **Zero private code:** All task and commit identifiers are anonymized; no raw diffs, source files, transcripts, or local paths are included.
 - **Same-window interleaving:** Models were interleaved per task/commit (`--parallel 3..4`) so provider latency windows affected all models equally.
 - **Anti-leakage:** Every Stage 2 & Stage 3 workspace was created via `git archive <parent>` into a single-commit disposable temp repo with zero remotes and zero access to withheld hidden pytest suites.
+
+---
+
+## Run Multi-Model Loops Yourself & Follow Future Benchmarks
+
+- **Zero-API multi-model orchestration:** [subagents-mcp](https://github.com/aattaran/subagents-mcp) — connect DeepSeek/Qwen/GLM (Ollama), Kimi Code, Google Gemini, ChatGPT Codex, and Claude inside Claude Code and `claude.ai` using your existing subscriptions (`$0` API billing).
+- **Cheap API builder backend:** [deepclaude](https://github.com/aattaran/deepclaude) (★2,200+) — run Claude Code's autonomous agent loop on DeepSeek or OpenRouter.
+- **Engineering write-up:** [Full breakdown on zoops.dev](https://zoops.dev/blog/agent-orchestration-bench)
+- **Newsletter (architecture teardowns, benchmarks & new open-source drops):** [Subscribe on Substack](https://alizoops.substack.com)
+- **Author:** Ali Attaran ([@aattaran](https://github.com/aattaran) · [zoops.dev](https://zoops.dev) · `ali@zoops.dev`)
