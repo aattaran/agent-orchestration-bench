@@ -140,7 +140,7 @@
 <text x="888" y="303.5" fill="#fed7aa" font-size="10" font-weight="600" text-anchor="middle">⏱ 900s</text>
 <text x="526" y="330" fill="#e2e8f0" font-size="11" font-weight="600">C7</text>
 <text x="554" y="330" fill="#fb7185" font-size="10" font-weight="600">FAIL</text>
-<text x="586" y="330" fill="#64748b" font-size="9.5">3 bugs (pil</text>
+<text x="586" y="330" fill="#64748b" font-size="9.5">3 bugs</text>
 <rect x="640" y="316" width="88" height="20" rx="4" fill="#450a0a" stroke="#ef4444" stroke-opacity="0.7"/>
 <text x="684" y="329.5" fill="#fecaca" font-size="10" font-weight="600" text-anchor="middle">✗ PASS 260s</text>
 <rect x="742" y="316" width="88" height="20" rx="4" fill="#450a0a" stroke="#ef4444" stroke-opacity="0.7"/>
@@ -149,7 +149,7 @@
 <text x="888" y="329.5" fill="#fed7aa" font-size="10" font-weight="600" text-anchor="middle">⏱ 900s</text>
 <text x="526" y="356" fill="#e2e8f0" font-size="11" font-weight="600">C8</text>
 <text x="554" y="356" fill="#fb7185" font-size="10" font-weight="600">FAIL</text>
-<text x="586" y="356" fill="#64748b" font-size="9.5">Known miss </text>
+<text x="584" y="356" fill="#64748b" font-size="9">known miss</text>
 <rect x="640" y="342" width="88" height="20" rx="4" fill="#065f46" stroke="#10b981" stroke-opacity="0.7"/>
 <text x="684" y="355.5" fill="#ecfdf5" font-size="10" font-weight="600" text-anchor="middle">✓ FAIL 180s</text>
 <rect x="742" y="342" width="88" height="20" rx="4" fill="#450a0a" stroke="#ef4444" stroke-opacity="0.7"/>
@@ -158,7 +158,7 @@
 <text x="888" y="355.5" fill="#ecfdf5" font-size="10" font-weight="600" text-anchor="middle">✓ FAIL 725s</text>
 <text x="526" y="382" fill="#e2e8f0" font-size="11" font-weight="600">C9</text>
 <text x="554" y="382" fill="#38bdf8" font-size="10" font-weight="600">PASS</text>
-<text x="586" y="382" fill="#64748b" font-size="9.5">Clean contr</text>
+<text x="586" y="382" fill="#64748b" font-size="9.5">clean</text>
 <rect x="640" y="368" width="88" height="20" rx="4" fill="#065f46" stroke="#10b981" stroke-opacity="0.7"/>
 <text x="684" y="381.5" fill="#ecfdf5" font-size="10" font-weight="600" text-anchor="middle">✓ PASS 106s</text>
 <rect x="742" y="368" width="88" height="20" rx="4" fill="#065f46" stroke="#10b981" stroke-opacity="0.7"/>

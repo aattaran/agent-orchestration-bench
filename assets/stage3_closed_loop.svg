@@ -24,11 +24,12 @@
 <rect x="215.0" y="114" width="90.3" height="32" rx="4" fill="#0284c7" stroke="#0b1120" stroke-width="1"/>
 <text x="260.1" y="134" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">688s</text>
 <rect x="305.3" y="114" width="25.0" height="32" rx="4" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
+<text x="317.8" y="133.5" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle">190s</text>
 <rect x="330.2" y="114" width="57.1" height="32" rx="4" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
 <text x="358.8" y="134" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">435s</text>
-<rect x="758" y="110" width="182" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.7"/>
-<text x="770" y="127" fill="#38bdf8" font-size="12" font-weight="700">3 real bugs · 1313s</text>
-<text x="770" y="143" fill="#94a3b8" font-size="10">Fastest end-to-end (51–75s re</text>
+<rect x="748" y="110" width="194" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.7"/>
+<text x="760" y="127" fill="#38bdf8" font-size="12" font-weight="700">3 real bugs · 1313s</text>
+<text x="760" y="143" fill="#94a3b8" font-size="10">Fastest E2E (51–75s reviews)</text>
 <text x="32" y="194" fill="#f8fafc" font-size="14" font-weight="700">Flash → Flash</text>
 <text x="32" y="212" fill="#94a3b8" font-size="11">Cheap + Cheap · $0.34 API</text>
 <rect x="215.0" y="182" width="90.3" height="32" rx="4" fill="#0284c7" stroke="#0b1120" stroke-width="1"/>
@@ -36,9 +37,10 @@
 <rect x="305.3" y="182" width="55.1" height="32" rx="4" fill="#8b5cf6" stroke="#0b1120" stroke-width="1"/>
 <text x="332.8" y="202" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">420s</text>
 <rect x="360.4" y="182" width="35.4" height="32" rx="4" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
-<rect x="758" y="178" width="182" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.7"/>
-<text x="770" y="195" fill="#38bdf8" font-size="12" font-weight="700">3 real bugs · 1378s</text>
-<text x="770" y="211" fill="#94a3b8" font-size="10">Missed H2 bug; caught H3 bug</text>
+<text x="378.1" y="202" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">270s</text>
+<rect x="748" y="178" width="194" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.7"/>
+<text x="760" y="195" fill="#38bdf8" font-size="12" font-weight="700">3 real bugs · 1378s</text>
+<text x="760" y="211" fill="#94a3b8" font-size="10">Missed H2 bug; caught H3 bug</text>
 <text x="32" y="262" fill="#f8fafc" font-size="14" font-weight="700">Flash → Neon</text>
 <text x="32" y="280" fill="#94a3b8" font-size="11">Cheap + Google Top · $0.25 API</text>
 <rect x="215.0" y="250" width="90.3" height="32" rx="4" fill="#0284c7" stroke="#0b1120" stroke-width="1"/>
@@ -47,9 +49,9 @@
 <text x="396.9" y="270" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">1397s</text>
 <rect x="488.6" y="250" width="52.0" height="32" rx="4" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
 <text x="514.6" y="270" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">396s</text>
-<rect x="758" y="246" width="182" height="40" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.7"/>
-<text x="770" y="263" fill="#10b981" font-size="12" font-weight="700">6 real bugs · 2480s</text>
-<text x="770" y="279" fill="#94a3b8" font-size="10">Deepest review: 6 real bugs c</text>
+<rect x="748" y="246" width="194" height="40" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.7"/>
+<text x="760" y="263" fill="#10b981" font-size="12" font-weight="700">6 real bugs · 2480s</text>
+<text x="760" y="279" fill="#94a3b8" font-size="10">Deepest review (6 bugs caught)</text>
 <text x="32" y="330" fill="#f8fafc" font-size="14" font-weight="700">Neon → Flash</text>
 <text x="32" y="348" fill="#94a3b8" font-size="11">Top + Cheap · $0.14 API</text>
 <rect x="215.0" y="318" width="267.9" height="32" rx="4" fill="#0284c7" stroke="#0b1120" stroke-width="1"/>
@@ -58,8 +60,8 @@
 <text x="517.8" y="338" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">532s</text>
 <rect x="552.7" y="318" width="147.0" height="32" rx="4" fill="#f59e0b" stroke="#0b1120" stroke-width="1"/>
 <text x="626.2" y="338" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">1120s</text>
-<rect x="758" y="314" width="182" height="40" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.7"/>
-<text x="770" y="331" fill="#fbbf24" font-size="12" font-weight="700">2 real bugs · 3693s</text>
-<text x="770" y="347" fill="#94a3b8" font-size="10">2.8× slower; slow R2 fix roun</text>
+<rect x="748" y="314" width="194" height="40" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.7"/>
+<text x="760" y="331" fill="#fbbf24" font-size="12" font-weight="700">2 real bugs · 3693s</text>
+<text x="760" y="347" fill="#94a3b8" font-size="10">2.8× slower; slow R2 fix loop</text>
 <text x="477.5" y="404" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">Total End-to-End Wall Time across 3 Heavy Tasks (seconds) ← faster</text>
 </svg>

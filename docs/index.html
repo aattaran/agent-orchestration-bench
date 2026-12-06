@@ -1805,17 +1805,67 @@ function renderPareto() {
     svg += `<polyline points="${pts}" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>`;
   }
 
+  const labelPlacement = (r, cx, cy) => {
+    const key = `${yMode}:${xMode}`;
+    const map = {
+      "all:wall": {
+        flash: { dx: 0, dy: -22, anchor: "middle", line: true },
+        hydrogen: { dx: 0, dy: -24, anchor: "middle", line: true },
+        neon: { dx: -16, dy: 24, anchor: "end", line: true },
+        orchestrator_neon: { dx: 16, dy: -22, anchor: "start", line: true },
+        astra: { dx: 0, dy: 24, anchor: "middle" },
+        sonnet: { dx: 0, dy: 24, anchor: "middle" },
+        opus: { dx: 14, dy: 4, anchor: "start" },
+        opus_max: { dx: -16, dy: -12, anchor: "end" },
+      },
+      "all:tokens": {
+        neon: { dx: 0, dy: 24, anchor: "middle" },
+        hydrogen: { dx: 14, dy: -14, anchor: "start" },
+        orchestrator_neon: { dx: 14, dy: 4, anchor: "start" },
+        sonnet: { dx: 0, dy: 24, anchor: "middle" },
+        astra: { dx: 0, dy: 24, anchor: "middle" },
+        opus: { dx: 0, dy: -20, anchor: "middle" },
+        flash: { dx: -14, dy: -12, anchor: "end" },
+      },
+      "heavy:wall": {
+        flash: { dx: 0, dy: -24, anchor: "middle", line: true },
+        astra: { dx: 0, dy: 26, anchor: "middle", line: true },
+        hydrogen: { dx: 0, dy: -24, anchor: "middle", line: true },
+        neon: { dx: -14, dy: 46, anchor: "end", line: true },
+        orchestrator_neon: { dx: 0, dy: -46, anchor: "middle", line: true },
+        sonnet: { dx: 0, dy: 26, anchor: "middle", line: true },
+        opus: { dx: 14, dy: -24, anchor: "start", line: true },
+        opus_max: { dx: -16, dy: -12, anchor: "end" },
+      },
+      "heavy:tokens": {
+        neon: { dx: -6, dy: -24, anchor: "start", line: true },
+        hydrogen: { dx: 0, dy: 26, anchor: "middle", line: true },
+        orchestrator_neon: { dx: 0, dy: -46, anchor: "middle", line: true },
+        sonnet: { dx: 0, dy: 26, anchor: "middle", line: true },
+        astra: { dx: -10, dy: 26, anchor: "end", line: true },
+        opus: { dx: 10, dy: -24, anchor: "start", line: true },
+        flash: { dx: -14, dy: -14, anchor: "end" },
+      },
+    };
+    return (map[key] && map[key][r.model]) || { dx: cx > W - 190 ? -14 : 14, dy: -10, anchor: cx > W - 190 ? "end" : "start" };
+  };
+
   rows.forEach(r => {
     const cx = sx(getX(r)), cy = sy(getY(r));
     const isPf = pf.includes(r);
-    const rad = isPf ? 10.5 : 8;
-    const dx = cx > W - 190 ? -14 : 14;
-    const anchor = cx > W - 190 ? "end" : "start";
-    const dy = (r.model === "orchestrator_neon" && xMode === "wall") ? 18 : -10;
+    const sameSpotOrch = r.model === "orchestrator_neon" && xMode === "wall";
+    const sameSpotNeon = r.model === "neon" && xMode === "wall";
+    const rad = sameSpotOrch ? 5.5 : (sameSpotNeon ? 10 : (isPf ? 10.5 : 8));
+    const pos = labelPlacement(r, cx, cy);
+    const tx = cx + pos.dx, ty = cy + pos.dy;
+    const leader = pos.line
+      ? `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty + (pos.dy < 0 ? 5 : -10)).toFixed(1)}" stroke="${r.color}" stroke-width="1" opacity="0.65"/>`
+      : "";
     svg += `<g class="pt" data-model="${r.model}" style="cursor:pointer">
-      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad+5}" fill="${r.color}" opacity="0.18"/>
-      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${r.color}" stroke="#070b14" stroke-width="2"/>
-      <text x="${(cx+dx).toFixed(1)}" y="${(cy+dy).toFixed(1)}" fill="${isPf?"#f8fafc":"#cbd5e1"}" font-size="11.5" font-weight="${isPf?700:500}" text-anchor="${anchor}">${r.short} (${getY(r)}%)</text>
+      ${leader}
+      ${sameSpotOrch ? "" : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad+5}" fill="${r.color}" opacity="0.18"/>`}
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${r.color}" stroke="#070b14" stroke-width="${sameSpotOrch ? 1.5 : 2}"/>
+      <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${isPf?"#f8fafc":"#cbd5e1"}" font-size="11.5" font-weight="${isPf?700:500}" text-anchor="${pos.anchor}">${r.short} (${getY(r)}%)</text>
     </g>`;
   });
   if (xMode === "tokens") {
