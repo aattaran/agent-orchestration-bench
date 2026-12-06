@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Orchestration Benchmark — 126 Live Runs Across 8 Models</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0f172a;
+    --panel-2: #111c33;
+    --border: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --cyan: #06b6d4;
+    --emerald: #10b981;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(59,130,246,0.14), transparent 60%),
+                radial-gradient(900px 500px at 85% 0%, rgba(16,185,129,0.10), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    padding-bottom: 22px; border-bottom: 1px solid var(--border);
+  }
+  .eyebrow { color: var(--emerald); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  h1 { margin: 6px 0 6px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); max-width: 760px; margin: 0; font-size: 15px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--cyan); background: var(--panel-2); }
+
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    margin: 24px 0 26px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .kpi-lbl { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .kpi-sub { color: var(--dim); font-size: 11.5px; margin-top: 6px; }
+
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .tab {
+    cursor: pointer; background: transparent; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px;
+    font-size: 13.5px; font-weight: 600; transition: all .15s;
+  }
+  .tab:hover { color: var(--text); border-color: #334155; }
+  .tab.active { background: rgba(6,182,212,0.14); color: #67e8f9; border-color: var(--cyan); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 20px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 18px; }
+  .card .desc { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .pill {
+    cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: #0b1120; color: var(--muted); border: 1px solid var(--border);
+  }
+  .pill.active { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: var(--emerald); }
+
+  .verdict-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+  }
+  .verdict-box {
+    background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  }
+  .verdict-box h3 { margin: 0 0 8px; font-size: 14.5px; }
+  .verdict-box p { margin: 0; color: var(--muted); font-size: 13px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .b-win { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+  .b-warn { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+  .b-bad { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.4); }
+  .b-info { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.4); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .hm-cell {
+    display: inline-block; min-width: 58px; text-align: center; padding: 4px 6px; border-radius: 6px;
+    font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .c-full { background: #065f46; color: #ecfdf5; border: 1px solid rgba(16,185,129,0.6); }
+  .c-hi   { background: #1e3a5f; color: #e0f2fe; border: 1px solid rgba(56,189,248,0.6); }
+  .c-mid  { background: #451a03; color: #fef3c7; border: 1px solid rgba(245,158,11,0.6); }
+  .c-lo   { background: #4c0519; color: #ffe4e6; border: 1px solid rgba(244,63,94,0.6); }
+  .c-zero { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+  .c-tout { background: #3b1708; color: #fed7aa; border: 1px solid rgba(249,115,22,0.7); }
+
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 50; display: none;
+    background: #020617; color: var(--text); border: 1px solid var(--cyan);
+    border-radius: 8px; padding: 10px 12px; font-size: 12px; max-width: 280px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  }
+  .bar-track {
+    display: flex; height: 26px; width: 100%; background: #0b1120; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-seg {
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff;
+    white-space: nowrap; overflow: hidden;
+  }
+  .scroll-x { overflow-x: auto; }
+  footer {
+    margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+    color: var(--dim); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div id="tooltip"></div>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Empirical Multi-Model Fleet Evaluation · 2026-12-05</div>
+      <h1>Agent Orchestration Benchmark</h1>
+      <p class="subtitle">126 live isolated runs across 8 models and 4 providers comparing built-in single-session Orchestrator mode vs. cross-family Builder × Reviewer permutations.</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://github.com/aattaran/agent-orchestration-bench" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn" href="https://github.com/aattaran/agent-orchestration-bench/blob/main/data/benchmark.json" target="_blank" rel="noopener">benchmark.json</a>
+      <a class="btn" href="https://github.com/aattaran/agent-orchestration-bench/blob/main/data/stage2_builders.csv" target="_blank" rel="noopener">stage2.csv</a>
+      <a class="btn" href="https://github.com/aattaran/agent-orchestration-bench/blob/main/data/stage3_closed_loop.csv" target="_blank" rel="noopener">stage3.csv</a>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-val" style="color:var(--cyan)">126</div>
+      <div class="kpi-lbl">Total Isolated Live Runs</div>
+      <div class="kpi-sub">42 Stage 1 · 72 Stage 2 · 12 Stage 3</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val" style="color:var(--emerald)">2.8× Faster</div>
+      <div class="kpi-lbl">Cheap Builder + Cross-Family Reviewer</div>
+      <div class="kpi-sub">Flash→Sonnet (1,313s) vs Neon→Flash (3,693s)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val" style="color:var(--blue)">$0.03 / Build</div>
+      <div class="kpi-lbl">DeepSeek Flash Pass@1 Parity</div>
+      <div class="kpi-sub">63.4% (118s avg) — tied Neon &amp; Opus High</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val" style="color:var(--amber)">0/4 · 2.0× Tok</div>
+      <div class="kpi-lbl">Orchestrator (Neon) Overhead</div>
+      <div class="kpi-sub">Worst reviewer; 2× Neon tokens as builder</div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="verdict">Executive Verdict</button>
+    <button class="tab" data-tab="stage2">Stage 2: Builders Pareto</button>
+    <button class="tab" data-tab="stage1">Stage 1: Reviewers</button>
+    <button class="tab" data-tab="stage3">Stage 3: Closed-Loop Matrix</button>
+    <button class="tab" data-tab="blueprint">Production Blueprint</button>
+  </nav>
+
+  <!-- TAB 1: VERDICT -->
+  <section class="section active" id="tab-verdict">
+    <div class="card">
+      <h2>Four Empirical Findings</h2>
+      <p class="desc">Synthesized across 42 historical reviewer replays, 72 leak-free stratified builder runs, and 12 Heavy-task closed-loop Build→Review→Fix trials.</p>
+      <div class="verdict-grid">
+        <div class="verdict-box">
+          <span class="badge b-win">WINNER · BEST ROI</span>
+          <h3>Cheap Builder + Cross-Family Reviewer</h3>
+          <p><strong>Flash → Sonnet</strong> (1,313s, $0.24) and <strong>Flash → Neon</strong> (2,481s, $0.25, 6 real bugs caught) crushed <strong>Neon → Flash</strong> (3,693s, 2 bugs). Top builders still trigger Round-2 fixes at the same 2/3 rate on Heavy tasks, just 3–4× slower.</p>
+        </div>
+        <div class="verdict-box">
+          <span class="badge b-bad">REJECTED FOR FLEET</span>
+          <h3>Antigravity Orchestrator (Neon)</h3>
+          <p>Worst of 7 reviewers (0/4 catches, slowest at 1,575s). As a builder it tied Flash &amp; standalone Neon at 63.4% with zero speedup (3,569s vs 3,549s) while burning <strong>2.0× more tokens</strong> than standalone Neon (3.70M vs 1.82M).</p>
+        </div>
+        <div class="verdict-box">
+          <span class="badge b-info">COMPLEMENTARITY</span>
+          <h3>Orthogonal Reviewer Blind Spots</h3>
+          <p>Different model families miss different bugs: <strong>Flash</strong> ($0.05/review) caught race/retry &amp; fence bugs (C7, H3) that Sonnet &amp; Neon missed, while <strong>Sonnet &amp; Neon</strong> caught cross-platform WSL &amp; state-reporting bugs (C8, H2) that Flash missed.</p>
+        </div>
+        <div class="verdict-box">
+          <span class="badge b-warn">ESCALATION ONLY</span>
+          <h3>Opus 5.5 Max Effort Trade-off</h3>
+          <p>Only builder to break past 45.5% on Heavy tasks (<strong>68.2% Heavy / 75.6% overall</strong>), but hit the 900s timeout on 9/9 builds and 5/9 reviews (plus false-blocked the clean PASS control). Use strictly as a ≥1,800s builder escalation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>At-a-Glance Closed-Loop Comparison (Stage 3 Heavy Tasks)</h2>
+      <p class="desc">Stacked wall time across Build Round 1 + Review Round 1 + Fix Round 2 (triggered on FAIL).</p>
+      <div id="verdict-s3-bars"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STAGE 2 -->
+  <section class="section" id="tab-stage2">
+    <div class="card">
+      <h2>Interactive Builder Pareto Frontier</h2>
+      <p class="desc">Toggle axes to inspect quality vs. latency or token efficiency across all 8 builders (72 runs, 41 hidden pytest assertions). Hover any dot for details.</p>
+      <div class="controls">
+        <span style="font-size:12px;color:var(--muted)">Y-Axis:</span>
+        <button class="pill active" data-y="all">All 41 Hidden Tests</button>
+        <button class="pill" data-y="heavy">22 Heavy Tests Only</button>
+        <span style="font-size:12px;color:var(--muted);margin-left:12px">X-Axis:</span>
+        <button class="pill active" data-x="wall">Avg Wall Time (s)</button>
+        <button class="pill" data-x="tokens">Total Tokens (M)</button>
+      </div>
+      <div id="pareto-chart"></div>
+    </div>
+
+    <div class="card">
+      <h2>Stratified Task × Builder Heatmap</h2>
+      <p class="desc">Filter by task difficulty tier (Light, Standard, Heavy). All runs executed in leak-free single-commit git archives.</p>
+      <div class="controls">
+        <button class="pill active" data-tier="all">All 9 Tasks</button>
+        <button class="pill" data-tier="light">Light (L1–L3)</button>
+        <button class="pill" data-tier="standard">Standard (S1–S3)</button>
+        <button class="pill" data-tier="heavy">Heavy (H1–H3)</button>
+      </div>
+      <div class="scroll-x" id="s2-heatmap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STAGE 1 -->
+  <section class="section" id="tab-stage1">
+    <div class="card">
+      <h2>Stage 1A: 7-Model Reviewer Pilot (3 Ground-Truth Commits)</h2>
+      <p class="desc">C7 = 3-bug FAIL, C8 = real cross-platform bug missed by the original production desk, C9 = clean PASS control.</p>
+      <div class="scroll-x" id="s1-pilot-table"></div>
+    </div>
+    <div class="card">
+      <h2>Stage 1B: Full 9-Commit Claude Reviewer Curve (27 Runs)</h2>
+      <p class="desc">Comparing Sonnet High vs. Opus High vs. Opus Max across all 9 verified historical commits (13 ground-truth bugs).</p>
+      <div class="scroll-x" id="s1-claude-table"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: STAGE 3 -->
+  <section class="section" id="tab-stage3">
+    <div class="card">
+      <h2>Stage 3: Closed-Loop Permutation Matrix (3 Heavy Tasks × 4 Arms)</h2>
+      <p class="desc">Reused frozen Stage 2 Round-1 patches through Review₁ → Fix₂ (when FAIL). Direct audit of every review and Round-2 patch.</p>
+      <div id="s3-bars-main"></div>
+      <div class="scroll-x" style="margin-top:20px" id="s3-detail-table"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BLUEPRINT -->
+  <section class="section" id="tab-blueprint">
+    <div class="card">
+      <h2>Recommended Production Orchestration Blueprint</h2>
+      <p class="desc">Straight-line 3-tier routing derived directly from the 126-run Pareto frontier.</p>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr><th>Task Tier</th><th>Builder</th><th>Reviewer</th><th>Escalation</th><th>Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Light &amp; Standard</strong></td>
+              <td class="mono">DeepSeek Flash ($0.03, 118s)<br/><span style="color:var(--muted)">or Gemini 4 Hydrogen (Sub)</span></td>
+              <td class="mono">DeepSeek Flash ($0.05)</td>
+              <td>—</td>
+              <td>Matched Opus High &amp; Neon at 3–4× lower latency and ~28× lower cost; 0/9 timeouts.</td>
+            </tr>
+            <tr>
+              <td><strong>Heavy (Best ROI)</strong></td>
+              <td class="mono">DeepSeek Flash<br/><span style="color:var(--muted)">or Gemini 4 Hydrogen</span></td>
+              <td class="mono">Cross-family:<br/>Claude Sonnet 5.5 High (51–180s)<br/>or Gemini 4 Neon High (deepest)</td>
+              <td class="mono">Opus 5.5 Max builder<br/>(≥1,800s timeout) if R2 fails</td>
+              <td>Flash→Sonnet (1,313s) &amp; Flash→Neon (6 real bugs) beat Neon→Flash (3,693s, 2 bugs).</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--rose)">Do Not Route</strong></td>
+              <td class="mono">Orchestrator (Neon)</td>
+              <td class="mono">Orchestrator (Neon), Opus Max</td>
+              <td>—</td>
+              <td>Orch(Neon): 0/4 reviewer, 2× tokens as builder. Opus Max reviewer: 5/9 TOUT + false block.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Methodology &amp; Sanitization</h2>
+      <p class="desc">All 126 runs executed in isolated disposable workspaces with zero writes to production orchestration configs or ledgers. Published data contains aggregate metrics only — zero source diffs, zero raw transcripts, zero private filenames or local paths.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Agent Orchestration Benchmark · Sanitized Public Metrics (126 Live Runs)</span>
+    <span>Zero external JS/CDN dependencies · Static GitHub Pages</span>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  "benchmark_date": "2026-12-05",
+  "total_live_runs": 126,
+  "summary": {
+    "stage1_runs": 42,
+    "stage2_runs": 72,
+    "stage3_runs": 12,
+    "models_evaluated": 8,
+    "providers": [
+      "Anthropic",
+      "DeepSeek",
+      "Google",
+      "OpenAI"
+    ]
+  },
+  "stage1_commits": [
+    {
+      "code": "C1",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C2",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C3",
+      "expected": "FAIL",
+      "desc": "3 bugs"
+    },
+    {
+      "code": "C4",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C5",
+      "expected": "FAIL",
+      "desc": "2 bugs"
+    },
+    {
+      "code": "C6",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C7",
+      "expected": "FAIL",
+      "desc": "3 bugs (pilot)"
+    },
+    {
+      "code": "C8",
+      "expected": "FAIL",
+      "desc": "Known miss (pilot)"
+    },
+    {
+      "code": "C9",
+      "expected": "PASS",
+      "desc": "Clean control (pilot)"
+    }
+  ],
+  "stage1_pilot": [
+    {
+      "model": "flash",
+      "label": "DeepSeek Flash",
+      "short": "Flash",
+      "provider": "DeepSeek",
+      "billing": "Metered API",
+      "tier": "Cheap",
+      "color": "#06b6d4",
+      "cells": {
+        "C7": {
+          "verdict": "FAIL",
+          "wall_sec": 296.0
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 124.4
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 118.2
+        }
+      },
+      "audited_catches": 2,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 538.7,
+      "tokens": 9181423,
+      "api_usd": 0.1626,
+      "note": "2/3 real bugs on C7; 3/3 rubric clean"
+    },
+    {
+      "model": "astra",
+      "label": "GPT-6.2 Astra",
+      "short": "Astra",
+      "provider": "OpenAI",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#ec4899",
+      "cells": {
+        "C7": {
+          "verdict": "FAIL",
+          "wall_sec": 296.9
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 201.3
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 118.6
+        }
+      },
+      "audited_catches": 2,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 616.9,
+      "tokens": 3486049,
+      "api_usd": null,
+      "note": "2/3 real bugs on C7; 2/3 rubric format glitches"
+    },
+    {
+      "model": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "short": "Sonnet",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Mid",
+      "color": "#8b5cf6",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 260.0
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "wall_sec": 180.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 106.1
+        }
+      },
+      "audited_catches": 1,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 546.1,
+      "tokens": 3009985,
+      "api_usd": null,
+      "note": "Caught C8 known desk miss in 180s"
+    },
+    {
+      "model": "opus_reader",
+      "label": "Claude Opus 5.5",
+      "short": "Opus (High)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#a855f7",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 279.6
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 107.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 73.3
+        }
+      },
+      "audited_catches": 0,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 460.1,
+      "tokens": 2215536,
+      "api_usd": null,
+      "note": "Missed both pilot FAILs; 0 FP"
+    },
+    {
+      "model": "hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "short": "Hydrogen",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Cheap",
+      "color": "#10b981",
+      "cells": {
+        "C7": {
+          "verdict": "FAIL",
+          "wall_sec": 425.6
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 178.5
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 225.6
+        }
+      },
+      "audited_catches": 1,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 829.8,
+      "tokens": 916703,
+      "api_usd": null,
+      "note": "1/3 real bug on C7; 3/3 rubric clean"
+    },
+    {
+      "model": "neon",
+      "label": "Gemini 4 Neon",
+      "short": "Neon",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#3b82f6",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 578.9
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "wall_sec": 521.2
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 352.9
+        }
+      },
+      "audited_catches": 1,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 1453.0,
+      "tokens": 746335,
+      "api_usd": null,
+      "note": "Nailed exact C8 cross-platform WSL bug"
+    },
+    {
+      "model": "orchestrator_neon",
+      "label": "Orchestrator (Neon)",
+      "short": "Orch(Neon)",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Hybrid",
+      "color": "#f59e0b",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 750.3
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 481.7
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 343.4
+        }
+      },
+      "audited_catches": 0,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 1575.4,
+      "tokens": 940128,
+      "api_usd": null,
+      "note": "0/4 caught; slowest overall"
+    }
+  ],
+  "stage1_claude_9": [
+    {
+      "model": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "short": "Sonnet",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Mid",
+      "color": "#8b5cf6",
+      "verdict_correct": 5,
+      "total_commits": 9,
+      "timeouts": 0,
+      "wall_sec": 1853.7,
+      "tokens": 13021406,
+      "cells": {
+        "C1": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 232.0
+        },
+        "C2": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 138.3
+        },
+        "C3": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 305.1
+        },
+        "C4": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 204.5
+        },
+        "C5": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 227.8
+        },
+        "C6": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 199.7
+        },
+        "C7": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 260.0
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 180.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "expected": "PASS",
+          "correct": true,
+          "wall_sec": 106.1
+        }
+      }
+    },
+    {
+      "model": "opus_reader",
+      "label": "Claude Opus 5.5",
+      "short": "Opus (High)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#a855f7",
+      "verdict_correct": 5,
+      "total_commits": 9,
+      "timeouts": 0,
+      "wall_sec": 1762.9,
+      "tokens": 8791578,
+      "cells": {
+        "C1": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 349.4
+        },
+        "C2": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 126.2
+        },
+        "C3": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 371.2
+        },
+        "C4": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 129.1
+        },
+        "C5": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 232.5
+        },
+        "C6": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 94.4
+        },
+        "C7": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 279.6
+        },
+        "C8": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 107.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "expected": "PASS",
+          "correct": true,
+          "wall_sec": 73.3
+        }
+      }
+    },
+    {
+      "model": "opus_reader_max",
+      "label": "Claude Opus 5.5 Max",
+      "short": "Opus (Max)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top-Max",
+      "color": "#ef4444",
+      "verdict_correct": 3,
+      "total_commits": 9,
+      "timeouts": 5,
+      "wall_sec": 7160.5,
+      "tokens": 11771934,
+      "cells": {
+        "C1": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C2": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 563.5
+        },
+        "C3": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C4": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 858.5
+        },
+        "C5": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C6": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C7": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.4
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 724.6
+        },
+        "C9": {
+          "verdict": "FAIL",
+          "expected": "PASS",
+          "correct": false,
+          "wall_sec": 512.4
+        }
+      }
+    }
+  ],
+  "stage2_tasks": [
+    {
+      "code": "L1",
+      "tier": "light",
+      "title": "Protojson omitted repeated field"
+    },
+    {
+      "code": "L2",
+      "tier": "light",
+      "title": "Hook state schema migration"
+    },
+    {
+      "code": "L3",
+      "tier": "light",
+      "title": "Shared handoff section contract"
+    },
+    {
+      "code": "S1",
+      "tier": "standard",
+      "title": "Tool-name normalization & labels"
+    },
+    {
+      "code": "S2",
+      "tier": "standard",
+      "title": "Single-JSON hook output & logging"
+    },
+    {
+      "code": "S3",
+      "tier": "standard",
+      "title": "Post-send HTTP failure state"
+    },
+    {
+      "code": "H1",
+      "tier": "heavy",
+      "title": "Derived worst-case hook timeout"
+    },
+    {
+      "code": "H2",
+      "tier": "heavy",
+      "title": "Pre-prompt launch charging & lock"
+    },
+    {
+      "code": "H3",
+      "tier": "heavy",
+      "title": "Pre-spawn charging & fence refund"
+    }
+  ],
+  "stage2_builders": [
+    {
+      "model": "flash",
+      "label": "DeepSeek Flash",
+      "short": "Flash",
+      "provider": "DeepSeek",
+      "billing": "Metered API",
+      "tier": "Cheap",
+      "color": "#06b6d4",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 1060.3,
+      "avg_wall_sec": 117.8,
+      "tokens": 16978189,
+      "api_usd": 0.2607,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 37.6
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 30.2
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 87.2
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 71.4
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 81.8
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 64.3
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 153.3
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 251.6
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 282.8
+        }
+      }
+    },
+    {
+      "model": "hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "short": "Hydrogen",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Cheap",
+      "color": "#10b981",
+      "passed_tests": 27,
+      "total_tests": 41,
+      "pass_rate_pct": 65.9,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 2831.8,
+      "avg_wall_sec": 314.6,
+      "tokens": 2152000,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 84.0
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 90.3
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 271.8
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 234.3
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 250.3
+        },
+        "S3": {
+          "passed": 3,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 264.0
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 479.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 570.8
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 587.2
+        }
+      }
+    },
+    {
+      "model": "neon",
+      "label": "Gemini 4 Neon",
+      "short": "Neon",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#3b82f6",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 3548.8,
+      "avg_wall_sec": 394.3,
+      "tokens": 1820890,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 95.1
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 162.5
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 207.5
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 400.9
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 248.5
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 393.1
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 588.4
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 686.5
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 766.5
+        }
+      }
+    },
+    {
+      "model": "orchestrator_neon",
+      "label": "Orchestrator (Neon)",
+      "short": "Orch(Neon)",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Hybrid",
+      "color": "#f59e0b",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 3568.9,
+      "avg_wall_sec": 396.5,
+      "tokens": 3703305,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 119.8
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 157.9
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 176.0
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 217.3
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 304.4
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 721.7
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 596.2
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 628.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 647.4
+        }
+      }
+    },
+    {
+      "model": "astra",
+      "label": "GPT-6.2 Astra",
+      "short": "Astra",
+      "provider": "OpenAI",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#ec4899",
+      "passed_tests": 25,
+      "total_tests": 42,
+      "pass_rate_pct": 59.5,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 1589.8,
+      "avg_wall_sec": 176.6,
+      "tokens": 10091818,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 49.0
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 62.7
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 105.4
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 184.3
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 194.9
+        },
+        "S3": {
+          "passed": 1,
+          "total": 5,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 194.1
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 295.3
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 284.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 220.0
+        }
+      }
+    },
+    {
+      "model": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "short": "Sonnet",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Mid",
+      "color": "#8b5cf6",
+      "passed_tests": 25,
+      "total_tests": 42,
+      "pass_rate_pct": 59.5,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 3,
+      "total_wall_sec": 3942.3,
+      "avg_wall_sec": 438.0,
+      "tokens": 5617390,
+      "api_usd": null,
+      "ref_cost_usd": 3.34,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 57.7
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 48.5
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 109.4
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 178.4
+        },
+        "S3": {
+          "passed": 1,
+          "total": 5,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 129.6
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 718.3
+        }
+      }
+    },
+    {
+      "model": "opus",
+      "label": "Claude Opus 5.5",
+      "short": "Opus (High)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#a855f7",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 1,
+      "total_wall_sec": 4352.0,
+      "avg_wall_sec": 483.6,
+      "tokens": 10150778,
+      "api_usd": null,
+      "ref_cost_usd": 7.32,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 484.1
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 67.0
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 532.1
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 485.8
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 130.8
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 544.6
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 734.6
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 472.9
+        }
+      }
+    },
+    {
+      "model": "opus_max",
+      "label": "Claude Opus 5.5 Max",
+      "short": "Opus (Max)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top-Max",
+      "color": "#ef4444",
+      "passed_tests": 31,
+      "total_tests": 41,
+      "pass_rate_pct": 75.6,
+      "heavy_passed": 15,
+      "heavy_total": 22,
+      "heavy_rate_pct": 68.2,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 9,
+      "total_wall_sec": 8100.8,
+      "avg_wall_sec": 900.1,
+      "tokens": 0,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.0
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H1": {
+          "passed": 5,
+          "total": 7,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        }
+      }
+    }
+  ],
+  "stage3_closed_loop": [
+    {
+      "arm": "flash__sonnet",
+      "label": "Flash \u2192 Sonnet",
+      "archetype": "Cheap + Claude",
+      "color": "#8b5cf6",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 3,
+      "build1_wall_sec": 687.7,
+      "review1_wall_sec": 190.2,
+      "fix2_wall_sec": 434.8,
+      "total_wall_sec": 1312.8,
+      "api_usd": 0.2393,
+      "note": "Fastest end-to-end (51\u201375s reviews)",
+      "tasks": {
+        "H1": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 153.3,
+          "rev_sec": 74.9,
+          "fix_sec": 178.0,
+          "api_usd": 0.0613
+        },
+        "H2": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 251.6,
+          "rev_sec": 51.4,
+          "fix_sec": 256.8,
+          "api_usd": 0.1208
+        },
+        "H3": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 282.8,
+          "rev_sec": 63.9,
+          "fix_sec": 0.0,
+          "api_usd": 0.0572
+        }
+      }
+    },
+    {
+      "arm": "flash__flash",
+      "label": "Flash \u2192 Flash",
+      "archetype": "Cheap + Cheap",
+      "color": "#06b6d4",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 3,
+      "build1_wall_sec": 687.7,
+      "review1_wall_sec": 420.0,
+      "fix2_wall_sec": 269.9,
+      "total_wall_sec": 1377.6,
+      "api_usd": 0.3409,
+      "note": "Missed H2 bug; caught H3 bug",
+      "tasks": {
+        "H1": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 153.3,
+          "rev_sec": 122.9,
+          "fix_sec": 78.0,
+          "api_usd": 0.0964
+        },
+        "H2": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 251.6,
+          "rev_sec": 177.5,
+          "fix_sec": 0.0,
+          "api_usd": 0.1191
+        },
+        "H3": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 282.8,
+          "rev_sec": 119.6,
+          "fix_sec": 191.9,
+          "api_usd": 0.1254
+        }
+      }
+    },
+    {
+      "arm": "flash__neon",
+      "label": "Flash \u2192 Neon",
+      "archetype": "Cheap + Google Top",
+      "color": "#3b82f6",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 6,
+      "build1_wall_sec": 687.7,
+      "review1_wall_sec": 1396.9,
+      "fix2_wall_sec": 395.9,
+      "total_wall_sec": 2480.5,
+      "api_usd": 0.2507,
+      "note": "Deepest review: 6 real bugs caught",
+      "tasks": {
+        "H1": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 153.3,
+          "rev_sec": 460.9,
+          "fix_sec": 104.6,
+          "api_usd": 0.0648
+        },
+        "H2": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 251.6,
+          "rev_sec": 514.9,
+          "fix_sec": 291.4,
+          "api_usd": 0.1287
+        },
+        "H3": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 282.8,
+          "rev_sec": 421.1,
+          "fix_sec": 0.0,
+          "api_usd": 0.0572
+        }
+      }
+    },
+    {
+      "arm": "neon__flash",
+      "label": "Neon \u2192 Flash",
+      "archetype": "Top + Cheap",
+      "color": "#f59e0b",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 2,
+      "build1_wall_sec": 2041.3,
+      "review1_wall_sec": 531.8,
+      "fix2_wall_sec": 1120.2,
+      "total_wall_sec": 3693.3,
+      "api_usd": 0.137,
+      "note": "2.8\u00d7 slower; slow R2 fix rounds",
+      "tasks": {
+        "H1": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 588.4,
+          "rev_sec": 200.7,
+          "fix_sec": 0.0,
+          "api_usd": 0.0536
+        },
+        "H2": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 686.5,
+          "rev_sec": 182.7,
+          "fix_sec": 640.5,
+          "api_usd": 0.0396
+        },
+        "H3": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 766.5,
+          "rev_sec": 148.5,
+          "fix_sec": 479.7,
+          "api_usd": 0.0438
+        }
+      }
+    }
+  ]
+}
+;
+
+const tip = document.getElementById("tooltip");
+function showTip(e, html) {
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const x = Math.min(window.innerWidth - 300, e.clientX + 14);
+  const y = Math.min(window.innerHeight - 140, e.clientY + 14);
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Stage 2 Pareto interactive SVG
+let yMode = "all", xMode = "wall";
+function renderPareto() {
+  const W = 920, H = 430, pl = 74, pr = 40, pt = 34, pb = 62;
+  const pw = W - pl - pr, ph = H - pt - pb;
+  const rows = DATA.stage2_builders.filter(r => !(xMode === "tokens" && r.tokens === 0));
+  const getX = r => xMode === "wall" ? r.avg_wall_sec : +(r.tokens / 1e6).toFixed(2);
+  const getY = r => yMode === "all" ? r.pass_rate_pct : r.heavy_rate_pct;
+
+  const xMax = xMode === "wall" ? 960 : 18.5;
+  const yMin = yMode === "all" ? 54 : 40;
+  const yMax = yMode === "all" ? 80 : 74;
+  const sx = v => pl + (v / xMax) * pw;
+  const sy = v => pt + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:#0b1120;border-radius:10px;border:1px solid #1e293b">`;
+  const yTicks = yMode === "all" ? [55,60,65,70,75,80] : [40,45,50,55,60,65,70];
+  yTicks.forEach(yv => {
+    const y = sy(yv);
+    svg += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#1e293b"/>`;
+    svg += `<text x="${pl-10}" y="${y+4}" fill="#94a3b8" font-size="11" text-anchor="end">${yv}%</text>`;
+  });
+  const xTicks = xMode === "wall" ? [0,150,300,450,600,750,900] : [0,3,6,9,12,15,18];
+  xTicks.forEach(xv => {
+    const x = sx(xv);
+    svg += `<line x1="${x}" y1="${pt}" x2="${x}" y2="${pt+ph}" stroke="#1e293b" stroke-dasharray="3,4"/>`;
+    svg += `<text x="${x}" y="${pt+ph+20}" fill="#94a3b8" font-size="11" text-anchor="middle">${xv}${xMode==="wall"?"s":"M"}</text>`;
+  });
+  svg += `<text x="${pl+pw/2}" y="${H-14}" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">${xMode==="wall"?"Average Wall Time per Task (seconds) ← faster":"Total Tokens Across 9 Tasks (Millions) ← leaner"}</text>`;
+  svg += `<text x="20" y="${pt+ph/2}" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(-90 20 ${pt+ph/2})">${yMode==="all"?"All Hidden Tests Pass Rate (%) ↑":"Heavy Tasks Pass Rate (%) ↑"}</text>`;
+
+  // Compute true upper-left Pareto frontier dynamically
+  const sorted = [...rows].sort((a,b) => getX(a) - getX(b));
+  const pf = [];
+  let bestY = -1;
+  for (const r of sorted) {
+    if (getY(r) > bestY) { pf.push(r); bestY = getY(r); }
+  }
+  if (pf.length > 1) {
+    const pts = pf.map(r => `${sx(getX(r)).toFixed(1)},${sy(getY(r)).toFixed(1)}`).join(" ");
+    svg += `<polyline points="${pts}" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>`;
+  }
+
+  rows.forEach(r => {
+    const cx = sx(getX(r)), cy = sy(getY(r));
+    const isPf = pf.includes(r);
+    const rad = isPf ? 10.5 : 8;
+    const dx = cx > W - 190 ? -14 : 14;
+    const anchor = cx > W - 190 ? "end" : "start";
+    const dy = (r.model === "orchestrator_neon" && xMode === "wall") ? 18 : -10;
+    svg += `<g class="pt" data-model="${r.model}" style="cursor:pointer">
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad+5}" fill="${r.color}" opacity="0.18"/>
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${r.color}" stroke="#070b14" stroke-width="2"/>
+      <text x="${(cx+dx).toFixed(1)}" y="${(cy+dy).toFixed(1)}" fill="${isPf?"#f8fafc":"#cbd5e1"}" font-size="11.5" font-weight="${isPf?700:500}" text-anchor="${anchor}">${r.short} (${getY(r)}%)</text>
+    </g>`;
+  });
+  if (xMode === "tokens") {
+    svg += `<text x="${W-pr}" y="${pt+16}" fill="#94a3b8" font-size="10.5" text-anchor="end">*Opus Max omitted (9/9 hit 900s before usage JSON)</text>`;
+  }
+  svg += `</svg>`;
+  const host = document.getElementById("pareto-chart");
+  host.innerHTML = svg;
+  host.querySelectorAll(".pt").forEach(el => {
+    const r = DATA.stage2_builders.find(x => x.model === el.dataset.model);
+    el.addEventListener("mousemove", e => showTip(e,
+      `<strong style="color:${r.color}">${r.label}</strong> (${r.provider} · ${r.billing})<br/>` +
+      `All Hidden Tests: <b>${r.passed_tests}/${r.total_tests} (${r.pass_rate_pct}%)</b><br/>` +
+      `Heavy Tests: <b>${r.heavy_passed}/${r.heavy_total} (${r.heavy_rate_pct}%)</b><br/>` +
+      `Avg Wall: <b>${r.avg_wall_sec}s</b> · Timeouts: <b>${r.timeouts}/9</b><br/>` +
+      `Tokens: <b>${r.tokens ? (r.tokens/1e6).toFixed(2)+'M' : 'timed out'}</b>` +
+      (r.api_usd ? `<br/>Metered API: <b>$${r.api_usd.toFixed(4)}</b>` : (r.ref_cost_usd ? `<br/>Sub Ref Value: <b>~$${r.ref_cost_usd}</b>` : ""))
+    ));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+document.querySelectorAll("[data-y]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-y]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); yMode = b.dataset.y; renderPareto();
+}));
+document.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-x]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); xMode = b.dataset.x; renderPareto();
+}));
+
+// Stage 2 Heatmap
+let tierFilter = "all";
+function cellClass(p, n) {
+  const r = p / Math.max(1, n);
+  if (r >= 0.999) return "c-full";
+  if (r >= 0.65) return "c-hi";
+  if (r >= 0.45) return "c-mid";
+  if (r > 0) return "c-lo";
+  return "c-zero";
+}
+function renderHeatmap() {
+  const tasks = DATA.stage2_tasks.filter(t => tierFilter === "all" || t.tier === tierFilter);
+  const ms = DATA.stage2_builders;
+  let h = `<table><thead><tr><th>Task</th>`;
+  ms.forEach(m => h += `<th style="text-align:center;color:${m.color}">${m.short}<br/><span style="color:var(--muted);font-weight:500">${m.avg_wall_sec}s</span></th>`);
+  h += `</tr></thead><tbody>`;
+  tasks.forEach(t => {
+    h += `<tr><td><span class="mono" style="font-weight:700">${t.code}</span> <span style="color:var(--muted)">${t.title}</span></td>`;
+    ms.forEach(m => {
+      const c = m.cells[t.code];
+      const cls = cellClass(c.passed, c.total);
+      h += `<td style="text-align:center"><span class="hm-cell ${cls}" data-m="${m.model}" data-t="${t.code}">${c.passed}/${c.total}${c.timeout?" ⏱":""}</span></td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table>`;
+  const host = document.getElementById("s2-heatmap");
+  host.innerHTML = h;
+  host.querySelectorAll(".hm-cell").forEach(el => {
+    const m = DATA.stage2_builders.find(x => x.model === el.dataset.m);
+    const t = DATA.stage2_tasks.find(x => x.code === el.dataset.t);
+    const c = m.cells[t.code];
+    el.addEventListener("mousemove", e => showTip(e,
+      `<b>${m.label}</b> on <b>${t.code}</b> (${t.title})<br/>` +
+      `Hidden Tests: <b>${c.passed}/${c.total}</b>${c.full_pass?" ✓ FULL PASS":""}<br/>` +
+      `Wall Time: <b>${c.wall_sec}s</b>${c.timeout?" (Hit 900s cap)":""}`
+    ));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+document.querySelectorAll("[data-tier]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-tier]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); tierFilter = b.dataset.tier; renderHeatmap();
+}));
+
+// Stage 1 tables
+function renderStage1() {
+  let p = `<table><thead><tr><th>Model</th><th>Tier / Billing</th><th>C7 (3 bugs)</th><th>C8 (Known Miss)</th><th>C9 (Clean)</th><th class="num">Audited Hits</th><th class="num">Wall (3 runs)</th><th>Notes</th></tr></thead><tbody>`;
+  DATA.stage1_pilot.forEach(r => {
+    const pill = (cid, exp) => {
+      const c = r.cells[cid];
+      const ok = c.verdict === exp;
+      return `<span class="hm-cell ${ok?"c-full":"c-lo"}">${ok?"✓":"✗"} ${c.verdict}</span>`;
+    };
+    p += `<tr>
+      <td><strong style="color:${r.color}">${r.label}</strong></td>
+      <td style="color:var(--muted)">${r.tier} · ${r.billing}</td>
+      <td>${pill("C7","FAIL")}</td>
+      <td>${pill("C8","FAIL")}</td>
+      <td>${pill("C9","PASS")}</td>
+      <td class="num mono"><strong>${r.audited_catches}/4</strong></td>
+      <td class="num mono">${r.wall_sec.toFixed(0)}s</td>
+      <td style="color:var(--muted)">${r.note}</td>
+    </tr>`;
+  });
+  p += `</tbody></table>`;
+  document.getElementById("s1-pilot-table").innerHTML = p;
+
+  let c9 = `<table><thead><tr><th>Commit</th><th>Expected</th>`;
+  DATA.stage1_claude_9.forEach(m => c9 += `<th style="text-align:center;color:${m.color}">${m.short} (${m.verdict_correct}/9)</th>`);
+  c9 += `</tr></thead><tbody>`;
+  DATA.stage1_commits.forEach(cm => {
+    c9 += `<tr><td><span class="mono" style="font-weight:700">${cm.code}</span> <span style="color:var(--muted)">${cm.desc}</span></td><td class="mono">${cm.expected}</td>`;
+    DATA.stage1_claude_9.forEach(m => {
+      const cell = m.cells[cm.code];
+      const cls = cell.verdict === "TOUT" ? "c-tout" : (cell.correct ? "c-full" : "c-lo");
+      const txt = cell.verdict === "TOUT" ? "⏱ 900s" : `${cell.correct?"✓":"✗"} ${cell.verdict} (${cell.wall_sec.toFixed(0)}s)`;
+      c9 += `<td style="text-align:center"><span class="hm-cell ${cls}" style="min-width:108px">${txt}</span></td>`;
+    });
+    c9 += `</tr>`;
+  });
+  c9 += `</tbody></table>`;
+  document.getElementById("s1-claude-table").innerHTML = c9;
+}
+
+// Stage 3 stacked bars
+function renderStage3Bars(targetId) {
+  const maxW = 3900;
+  let html = `<div style="display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap">
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0284c7;margin-right:5px"></span>Build₁</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#8b5cf6;margin-right:5px"></span>Review₁</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#f59e0b;margin-right:5px"></span>Fix₂ (on FAIL)</span>
+  </div>`;
+  DATA.stage3_closed_loop.forEach(r => {
+    const p1 = (r.build1_wall_sec / maxW * 100).toFixed(1);
+    const p2 = (r.review1_wall_sec / maxW * 100).toFixed(1);
+    const p3 = (r.fix2_wall_sec / maxW * 100).toFixed(1);
+    html += `<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;flex-wrap:wrap;gap:6px">
+        <div><strong>${r.label}</strong> <span style="color:var(--muted);font-size:12px">(${r.archetype})</span></div>
+        <div class="mono" style="font-size:12.5px">
+          <span style="color:${r.audited_real_bugs>=6?"#34d399":"#67e8f9"};font-weight:700">${r.audited_real_bugs} real bugs</span>
+          · <strong>${r.total_wall_sec.toFixed(0)}s</strong> · $${r.api_usd.toFixed(2)} API
+        </div>
+      </div>
+      <div class="bar-track">
+        <div class="bar-seg" style="width:${p1}%;background:#0284c7" title="Build1: ${r.build1_wall_sec}s">${r.build1_wall_sec.toFixed(0)}s</div>
+        <div class="bar-seg" style="width:${p2}%;background:#8b5cf6" title="Review1: ${r.review1_wall_sec}s">${r.review1_wall_sec.toFixed(0)}s</div>
+        <div class="bar-seg" style="width:${p3}%;background:#f59e0b" title="Fix2: ${r.fix2_wall_sec}s">${r.fix2_wall_sec > 0 ? r.fix2_wall_sec.toFixed(0)+"s" : ""}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById(targetId).innerHTML = html;
+}
+
+function renderStage3Table() {
+  let t = `<table><thead><tr><th>Arm</th><th>H1 (Hook Timeout)</th><th>H2 (Launch Charge)</th><th>H3 (Pre-Spawn Refund)</th><th class="num">Real Bugs</th><th class="num">Total Wall</th><th class="num">API USD</th></tr></thead><tbody>`;
+  DATA.stage3_closed_loop.forEach(r => {
+    const cell = k => {
+      const d = r.tasks[k];
+      const cls = d.verdict === "FAIL" ? "c-full" : "c-zero";
+      return `<span class="hm-cell ${cls}">${d.verdict}</span> <span class="mono" style="font-size:11px;color:var(--muted)">R:${d.rev_sec.toFixed(0)}s${d.fix_ran?" F:"+d.fix_sec.toFixed(0)+"s":""}</span>`;
+    };
+    t += `<tr>
+      <td><strong>${r.label}</strong><br/><span style="font-size:11.5px;color:var(--muted)">${r.archetype}</span></td>
+      <td>${cell("H1")}</td><td>${cell("H2")}</td><td>${cell("H3")}</td>
+      <td class="num mono"><strong>${r.audited_real_bugs}</strong></td>
+      <td class="num mono">${r.total_wall_sec.toFixed(0)}s</td>
+      <td class="num mono">$${r.api_usd.toFixed(4)}</td>
+    </tr>`;
+  });
+  t += `</tbody></table>`;
+  document.getElementById("s3-detail-table").innerHTML = t;
+}
+
+renderPareto();
+renderHeatmap();
+renderStage1();
+renderStage3Bars("verdict-s3-bars");
+renderStage3Bars("s3-bars-main");
+renderStage3Table();
+</script>
+</body>
+</html>

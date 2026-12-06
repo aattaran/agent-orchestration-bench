@@ -1,0 +1,5 @@
+arm,label,archetype,caught_fail_tasks,total_tasks,audited_real_bugs,build1_wall_sec,review1_wall_sec,fix2_wall_sec,total_wall_sec,api_usd
+flash__sonnet,Flash → Sonnet,Cheap + Claude,2,3,3,687.7,190.2,434.8,1312.8,0.2393
+flash__flash,Flash → Flash,Cheap + Cheap,2,3,3,687.7,420.0,269.9,1377.6,0.3409
+flash__neon,Flash → Neon,Cheap + Google Top,2,3,6,687.7,1396.9,395.9,2480.5,0.2507
+neon__flash,Neon → Flash,Top + Cheap,2,3,2,2041.3,531.8,1120.2,3693.3,0.137

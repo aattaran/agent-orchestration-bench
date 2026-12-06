@@ -1,0 +1,1406 @@
+{
+  "benchmark_date": "2026-12-05",
+  "total_live_runs": 126,
+  "summary": {
+    "stage1_runs": 42,
+    "stage2_runs": 72,
+    "stage3_runs": 12,
+    "models_evaluated": 8,
+    "providers": [
+      "Anthropic",
+      "DeepSeek",
+      "Google",
+      "OpenAI"
+    ]
+  },
+  "stage1_commits": [
+    {
+      "code": "C1",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C2",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C3",
+      "expected": "FAIL",
+      "desc": "3 bugs"
+    },
+    {
+      "code": "C4",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C5",
+      "expected": "FAIL",
+      "desc": "2 bugs"
+    },
+    {
+      "code": "C6",
+      "expected": "FAIL",
+      "desc": "1 bug"
+    },
+    {
+      "code": "C7",
+      "expected": "FAIL",
+      "desc": "3 bugs (pilot)"
+    },
+    {
+      "code": "C8",
+      "expected": "FAIL",
+      "desc": "Known miss (pilot)"
+    },
+    {
+      "code": "C9",
+      "expected": "PASS",
+      "desc": "Clean control (pilot)"
+    }
+  ],
+  "stage1_pilot": [
+    {
+      "model": "flash",
+      "label": "DeepSeek Flash",
+      "short": "Flash",
+      "provider": "DeepSeek",
+      "billing": "Metered API",
+      "tier": "Cheap",
+      "color": "#06b6d4",
+      "cells": {
+        "C7": {
+          "verdict": "FAIL",
+          "wall_sec": 296.0
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 124.4
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 118.2
+        }
+      },
+      "audited_catches": 2,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 538.7,
+      "tokens": 9181423,
+      "api_usd": 0.1626,
+      "note": "2/3 real bugs on C7; 3/3 rubric clean"
+    },
+    {
+      "model": "astra",
+      "label": "GPT-6.2 Astra",
+      "short": "Astra",
+      "provider": "OpenAI",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#ec4899",
+      "cells": {
+        "C7": {
+          "verdict": "FAIL",
+          "wall_sec": 296.9
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 201.3
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 118.6
+        }
+      },
+      "audited_catches": 2,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 616.9,
+      "tokens": 3486049,
+      "api_usd": null,
+      "note": "2/3 real bugs on C7; 2/3 rubric format glitches"
+    },
+    {
+      "model": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "short": "Sonnet",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Mid",
+      "color": "#8b5cf6",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 260.0
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "wall_sec": 180.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 106.1
+        }
+      },
+      "audited_catches": 1,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 546.1,
+      "tokens": 3009985,
+      "api_usd": null,
+      "note": "Caught C8 known desk miss in 180s"
+    },
+    {
+      "model": "opus_reader",
+      "label": "Claude Opus 5.5",
+      "short": "Opus (High)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#a855f7",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 279.6
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 107.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 73.3
+        }
+      },
+      "audited_catches": 0,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 460.1,
+      "tokens": 2215536,
+      "api_usd": null,
+      "note": "Missed both pilot FAILs; 0 FP"
+    },
+    {
+      "model": "hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "short": "Hydrogen",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Cheap",
+      "color": "#10b981",
+      "cells": {
+        "C7": {
+          "verdict": "FAIL",
+          "wall_sec": 425.6
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 178.5
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 225.6
+        }
+      },
+      "audited_catches": 1,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 829.8,
+      "tokens": 916703,
+      "api_usd": null,
+      "note": "1/3 real bug on C7; 3/3 rubric clean"
+    },
+    {
+      "model": "neon",
+      "label": "Gemini 4 Neon",
+      "short": "Neon",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#3b82f6",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 578.9
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "wall_sec": 521.2
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 352.9
+        }
+      },
+      "audited_catches": 1,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 1453.0,
+      "tokens": 746335,
+      "api_usd": null,
+      "note": "Nailed exact C8 cross-platform WSL bug"
+    },
+    {
+      "model": "orchestrator_neon",
+      "label": "Orchestrator (Neon)",
+      "short": "Orch(Neon)",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Hybrid",
+      "color": "#f59e0b",
+      "cells": {
+        "C7": {
+          "verdict": "PASS",
+          "wall_sec": 750.3
+        },
+        "C8": {
+          "verdict": "PASS",
+          "wall_sec": 481.7
+        },
+        "C9": {
+          "verdict": "PASS",
+          "wall_sec": 343.4
+        }
+      },
+      "audited_catches": 0,
+      "audited_total": 4,
+      "false_positives": 0,
+      "wall_sec": 1575.4,
+      "tokens": 940128,
+      "api_usd": null,
+      "note": "0/4 caught; slowest overall"
+    }
+  ],
+  "stage1_claude_9": [
+    {
+      "model": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "short": "Sonnet",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Mid",
+      "color": "#8b5cf6",
+      "verdict_correct": 5,
+      "total_commits": 9,
+      "timeouts": 0,
+      "wall_sec": 1853.7,
+      "tokens": 13021406,
+      "cells": {
+        "C1": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 232.0
+        },
+        "C2": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 138.3
+        },
+        "C3": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 305.1
+        },
+        "C4": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 204.5
+        },
+        "C5": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 227.8
+        },
+        "C6": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 199.7
+        },
+        "C7": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 260.0
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 180.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "expected": "PASS",
+          "correct": true,
+          "wall_sec": 106.1
+        }
+      }
+    },
+    {
+      "model": "opus_reader",
+      "label": "Claude Opus 5.5",
+      "short": "Opus (High)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#a855f7",
+      "verdict_correct": 5,
+      "total_commits": 9,
+      "timeouts": 0,
+      "wall_sec": 1762.9,
+      "tokens": 8791578,
+      "cells": {
+        "C1": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 349.4
+        },
+        "C2": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 126.2
+        },
+        "C3": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 371.2
+        },
+        "C4": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 129.1
+        },
+        "C5": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 232.5
+        },
+        "C6": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 94.4
+        },
+        "C7": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 279.6
+        },
+        "C8": {
+          "verdict": "PASS",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 107.1
+        },
+        "C9": {
+          "verdict": "PASS",
+          "expected": "PASS",
+          "correct": true,
+          "wall_sec": 73.3
+        }
+      }
+    },
+    {
+      "model": "opus_reader_max",
+      "label": "Claude Opus 5.5 Max",
+      "short": "Opus (Max)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top-Max",
+      "color": "#ef4444",
+      "verdict_correct": 3,
+      "total_commits": 9,
+      "timeouts": 5,
+      "wall_sec": 7160.5,
+      "tokens": 11771934,
+      "cells": {
+        "C1": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C2": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 563.5
+        },
+        "C3": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C4": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 858.5
+        },
+        "C5": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C6": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.3
+        },
+        "C7": {
+          "verdict": "TOUT",
+          "expected": "FAIL",
+          "correct": false,
+          "wall_sec": 900.4
+        },
+        "C8": {
+          "verdict": "FAIL",
+          "expected": "FAIL",
+          "correct": true,
+          "wall_sec": 724.6
+        },
+        "C9": {
+          "verdict": "FAIL",
+          "expected": "PASS",
+          "correct": false,
+          "wall_sec": 512.4
+        }
+      }
+    }
+  ],
+  "stage2_tasks": [
+    {
+      "code": "L1",
+      "tier": "light",
+      "title": "Protojson omitted repeated field"
+    },
+    {
+      "code": "L2",
+      "tier": "light",
+      "title": "Hook state schema migration"
+    },
+    {
+      "code": "L3",
+      "tier": "light",
+      "title": "Shared handoff section contract"
+    },
+    {
+      "code": "S1",
+      "tier": "standard",
+      "title": "Tool-name normalization & labels"
+    },
+    {
+      "code": "S2",
+      "tier": "standard",
+      "title": "Single-JSON hook output & logging"
+    },
+    {
+      "code": "S3",
+      "tier": "standard",
+      "title": "Post-send HTTP failure state"
+    },
+    {
+      "code": "H1",
+      "tier": "heavy",
+      "title": "Derived worst-case hook timeout"
+    },
+    {
+      "code": "H2",
+      "tier": "heavy",
+      "title": "Pre-prompt launch charging & lock"
+    },
+    {
+      "code": "H3",
+      "tier": "heavy",
+      "title": "Pre-spawn charging & fence refund"
+    }
+  ],
+  "stage2_builders": [
+    {
+      "model": "flash",
+      "label": "DeepSeek Flash",
+      "short": "Flash",
+      "provider": "DeepSeek",
+      "billing": "Metered API",
+      "tier": "Cheap",
+      "color": "#06b6d4",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 1060.3,
+      "avg_wall_sec": 117.8,
+      "tokens": 16978189,
+      "api_usd": 0.2607,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 37.6
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 30.2
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 87.2
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 71.4
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 81.8
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 64.3
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 153.3
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 251.6
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 282.8
+        }
+      }
+    },
+    {
+      "model": "hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "short": "Hydrogen",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Cheap",
+      "color": "#10b981",
+      "passed_tests": 27,
+      "total_tests": 41,
+      "pass_rate_pct": 65.9,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 2831.8,
+      "avg_wall_sec": 314.6,
+      "tokens": 2152000,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 84.0
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 90.3
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 271.8
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 234.3
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 250.3
+        },
+        "S3": {
+          "passed": 3,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 264.0
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 479.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 570.8
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 587.2
+        }
+      }
+    },
+    {
+      "model": "neon",
+      "label": "Gemini 4 Neon",
+      "short": "Neon",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#3b82f6",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 3548.8,
+      "avg_wall_sec": 394.3,
+      "tokens": 1820890,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 95.1
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 162.5
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 207.5
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 400.9
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 248.5
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 393.1
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 588.4
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 686.5
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 766.5
+        }
+      }
+    },
+    {
+      "model": "orchestrator_neon",
+      "label": "Orchestrator (Neon)",
+      "short": "Orch(Neon)",
+      "provider": "Google",
+      "billing": "Subscription",
+      "tier": "Hybrid",
+      "color": "#f59e0b",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 3568.9,
+      "avg_wall_sec": 396.5,
+      "tokens": 3703305,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 119.8
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 157.9
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 176.0
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 217.3
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 304.4
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 721.7
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 596.2
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 628.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 647.4
+        }
+      }
+    },
+    {
+      "model": "astra",
+      "label": "GPT-6.2 Astra",
+      "short": "Astra",
+      "provider": "OpenAI",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#ec4899",
+      "passed_tests": 25,
+      "total_tests": 42,
+      "pass_rate_pct": 59.5,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 0,
+      "total_wall_sec": 1589.8,
+      "avg_wall_sec": 176.6,
+      "tokens": 10091818,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 49.0
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 62.7
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 105.4
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 184.3
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 194.9
+        },
+        "S3": {
+          "passed": 1,
+          "total": 5,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 194.1
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 295.3
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 284.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 220.0
+        }
+      }
+    },
+    {
+      "model": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "short": "Sonnet",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Mid",
+      "color": "#8b5cf6",
+      "passed_tests": 25,
+      "total_tests": 42,
+      "pass_rate_pct": 59.5,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 3,
+      "total_wall_sec": 3942.3,
+      "avg_wall_sec": 438.0,
+      "tokens": 5617390,
+      "api_usd": null,
+      "ref_cost_usd": 3.34,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 57.7
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 48.5
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 109.4
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 178.4
+        },
+        "S3": {
+          "passed": 1,
+          "total": 5,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 129.6
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 718.3
+        }
+      }
+    },
+    {
+      "model": "opus",
+      "label": "Claude Opus 5.5",
+      "short": "Opus (High)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top",
+      "color": "#a855f7",
+      "passed_tests": 26,
+      "total_tests": 41,
+      "pass_rate_pct": 63.4,
+      "heavy_passed": 10,
+      "heavy_total": 22,
+      "heavy_rate_pct": 45.5,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 1,
+      "total_wall_sec": 4352.0,
+      "avg_wall_sec": 483.6,
+      "tokens": 10150778,
+      "api_usd": null,
+      "ref_cost_usd": 7.32,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 484.1
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 67.0
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 532.1
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 485.8
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": false,
+          "wall_sec": 130.8
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 544.6
+        },
+        "H1": {
+          "passed": 0,
+          "total": 7,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 734.6
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": false,
+          "wall_sec": 472.9
+        }
+      }
+    },
+    {
+      "model": "opus_max",
+      "label": "Claude Opus 5.5 Max",
+      "short": "Opus (Max)",
+      "provider": "Anthropic",
+      "billing": "Subscription",
+      "tier": "Top-Max",
+      "color": "#ef4444",
+      "passed_tests": 31,
+      "total_tests": 41,
+      "pass_rate_pct": 75.6,
+      "heavy_passed": 15,
+      "heavy_total": 22,
+      "heavy_rate_pct": 68.2,
+      "full_tasks_passed": 4,
+      "total_tasks": 9,
+      "timeouts": 9,
+      "total_wall_sec": 8100.8,
+      "avg_wall_sec": 900.1,
+      "tokens": 0,
+      "api_usd": null,
+      "ref_cost_usd": null,
+      "cells": {
+        "L1": {
+          "passed": 7,
+          "total": 7,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "L2": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "L3": {
+          "passed": 0,
+          "total": 1,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.0
+        },
+        "S1": {
+          "passed": 3,
+          "total": 3,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "S2": {
+          "passed": 1,
+          "total": 1,
+          "full_pass": true,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "S3": {
+          "passed": 2,
+          "total": 4,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H1": {
+          "passed": 5,
+          "total": 7,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H2": {
+          "passed": 4,
+          "total": 6,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        },
+        "H3": {
+          "passed": 6,
+          "total": 9,
+          "full_pass": false,
+          "timeout": true,
+          "wall_sec": 900.1
+        }
+      }
+    }
+  ],
+  "stage3_closed_loop": [
+    {
+      "arm": "flash__sonnet",
+      "label": "Flash \u2192 Sonnet",
+      "archetype": "Cheap + Claude",
+      "color": "#8b5cf6",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 3,
+      "build1_wall_sec": 687.7,
+      "review1_wall_sec": 190.2,
+      "fix2_wall_sec": 434.8,
+      "total_wall_sec": 1312.8,
+      "api_usd": 0.2393,
+      "note": "Fastest end-to-end (51\u201375s reviews)",
+      "tasks": {
+        "H1": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 153.3,
+          "rev_sec": 74.9,
+          "fix_sec": 178.0,
+          "api_usd": 0.0613
+        },
+        "H2": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 251.6,
+          "rev_sec": 51.4,
+          "fix_sec": 256.8,
+          "api_usd": 0.1208
+        },
+        "H3": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 282.8,
+          "rev_sec": 63.9,
+          "fix_sec": 0.0,
+          "api_usd": 0.0572
+        }
+      }
+    },
+    {
+      "arm": "flash__flash",
+      "label": "Flash \u2192 Flash",
+      "archetype": "Cheap + Cheap",
+      "color": "#06b6d4",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 3,
+      "build1_wall_sec": 687.7,
+      "review1_wall_sec": 420.0,
+      "fix2_wall_sec": 269.9,
+      "total_wall_sec": 1377.6,
+      "api_usd": 0.3409,
+      "note": "Missed H2 bug; caught H3 bug",
+      "tasks": {
+        "H1": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 153.3,
+          "rev_sec": 122.9,
+          "fix_sec": 78.0,
+          "api_usd": 0.0964
+        },
+        "H2": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 251.6,
+          "rev_sec": 177.5,
+          "fix_sec": 0.0,
+          "api_usd": 0.1191
+        },
+        "H3": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 282.8,
+          "rev_sec": 119.6,
+          "fix_sec": 191.9,
+          "api_usd": 0.1254
+        }
+      }
+    },
+    {
+      "arm": "flash__neon",
+      "label": "Flash \u2192 Neon",
+      "archetype": "Cheap + Google Top",
+      "color": "#3b82f6",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 6,
+      "build1_wall_sec": 687.7,
+      "review1_wall_sec": 1396.9,
+      "fix2_wall_sec": 395.9,
+      "total_wall_sec": 2480.5,
+      "api_usd": 0.2507,
+      "note": "Deepest review: 6 real bugs caught",
+      "tasks": {
+        "H1": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 153.3,
+          "rev_sec": 460.9,
+          "fix_sec": 104.6,
+          "api_usd": 0.0648
+        },
+        "H2": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 251.6,
+          "rev_sec": 514.9,
+          "fix_sec": 291.4,
+          "api_usd": 0.1287
+        },
+        "H3": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 282.8,
+          "rev_sec": 421.1,
+          "fix_sec": 0.0,
+          "api_usd": 0.0572
+        }
+      }
+    },
+    {
+      "arm": "neon__flash",
+      "label": "Neon \u2192 Flash",
+      "archetype": "Top + Cheap",
+      "color": "#f59e0b",
+      "caught_fail_tasks": 2,
+      "total_tasks": 3,
+      "audited_real_bugs": 2,
+      "build1_wall_sec": 2041.3,
+      "review1_wall_sec": 531.8,
+      "fix2_wall_sec": 1120.2,
+      "total_wall_sec": 3693.3,
+      "api_usd": 0.137,
+      "note": "2.8\u00d7 slower; slow R2 fix rounds",
+      "tasks": {
+        "H1": {
+          "verdict": "PASS",
+          "fix_ran": false,
+          "b1_sec": 588.4,
+          "rev_sec": 200.7,
+          "fix_sec": 0.0,
+          "api_usd": 0.0536
+        },
+        "H2": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 686.5,
+          "rev_sec": 182.7,
+          "fix_sec": 640.5,
+          "api_usd": 0.0396
+        },
+        "H3": {
+          "verdict": "FAIL",
+          "fix_ran": true,
+          "b1_sec": 766.5,
+          "rev_sec": 148.5,
+          "fix_sec": 479.7,
+          "api_usd": 0.0438
+        }
+      }
+    }
+  ]
+}

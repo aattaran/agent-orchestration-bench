@@ -1,0 +1,9 @@
+model,provider,billing,tier,passed_tests,total_tests,pass_rate_pct,heavy_passed,heavy_total,heavy_rate_pct,timeouts,total_wall_sec,avg_wall_sec,tokens,api_usd,ref_cost_usd
+flash,DeepSeek,Metered API,Cheap,26,41,63.4,10,22,45.5,0,1060.3,117.8,16978189,0.2607,
+hydrogen,Google,Subscription,Cheap,27,41,65.9,10,22,45.5,0,2831.8,314.6,2152000,,
+neon,Google,Subscription,Top,26,41,63.4,10,22,45.5,0,3548.8,394.3,1820890,,
+orchestrator_neon,Google,Subscription,Hybrid,26,41,63.4,10,22,45.5,0,3568.9,396.5,3703305,,
+astra,OpenAI,Subscription,Top,25,42,59.5,10,22,45.5,0,1589.8,176.6,10091818,,
+sonnet,Anthropic,Subscription,Mid,25,42,59.5,10,22,45.5,3,3942.3,438.0,5617390,,3.34
+opus,Anthropic,Subscription,Top,26,41,63.4,10,22,45.5,1,4352.0,483.6,10150778,,7.32
+opus_max,Anthropic,Subscription,Top-Max,31,41,75.6,15,22,68.2,9,8100.8,900.1,0,,
